@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bonapartedok Cleanup Map</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <style>
+    :root{
+      --bg:#0b1220;
+      --panel:#ffffff;
+      --soft:#eef3f8;
+      --line:#d8e0ea;
+      --text:#142033;
+      --muted:#5c6b80;
+      --high:#c94141;
+      --medium:#d58a12;
+      --low:#2d7a55;
+      --accent:#1f5ea8;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Inter,Segoe UI,Arial,sans-serif;
+      color:var(--text);
+      background:#e9eff5;
+    }
+    .app{
+      display:grid;
+      grid-template-columns:390px 1fr;
+      min-height:100vh;
+    }
+    .sidebar{
+      background:var(--panel);
+      border-right:1px solid var(--line);
+      overflow:auto;
+      padding:18px 16px 20px;
+    }
+    .map-wrap{position:relative}
+    #map{height:100vh;width:100%}
+    h1{
+      font-size:24px;
+      line-height:1.2;
+      margin:0 0 6px;
+    }
+    .sub{
+      color:var(--muted);
+      font-size:14px;
+      margin-bottom:16px;
+    }
+    .stats{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:10px;
+      margin-bottom:14px;
+    }
+    .stat{
+      background:var(--soft);
+      border:1px solid var(--line);
+      border-radius:14px;
+      padding:12px;
+    }
+    .stat .label{font-size:12px;color:var(--muted);margin-bottom:4px}
+    .stat .value{font-size:24px;font-weight:700}
+    .filters{
+      display:grid;
+      gap:10px;
+      margin-bottom:14px;
+    }
+    .filters input,.filters select,.filters button{
+      width:100%;
+      border:1px solid var(--line);
+      border-radius:12px;
+      padding:11px 12px;
+      font-size:14px;
+      background:#fff;
+    }
+    .filters button{
+      background:var(--accent);
+      color:#fff;
+      border:none;
+      font-weight:600;
+      cursor:pointer;
+    }
+    .legend{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+      margin:10px 0 14px;
+    }
+    .tag{
+      padding:6px 10px;
+      border-radius:999px;
+      font-size:12px;
+      font-weight:600;
+      border:1px solid var(--line);
+      background:#fff;
+    }
+    .tag.high{color:var(--high); border-color:#efc1c1; background:#fff6f6}
+    .tag.medium{color:var(--medium); border-color:#f1ddaf; background:#fff9ee}
+    .tag.low{color:var(--low); border-color:#cce6d8; background:#f4fbf7}
+    .results-head{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin:8px 0 10px;
+      color:var(--muted);
+      font-size:13px;
+    }
+    .list{
+      display:grid;
+      gap:10px;
+    }
+    .card{
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:14px;
+      background:#fff;
+      cursor:pointer;
+      transition:.15s ease;
+    }
+    .card:hover{transform:translateY(-1px); box-shadow:0 4px 18px rgba(21,32,51,.08)}
+    .card.active{border-color:var(--accent); box-shadow:0 0 0 3px rgba(31,94,168,.12)}
+    .topline{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap:8px;
+      margin-bottom:8px;
+    }
+    .name{font-weight:700}
+    .pill{
+      padding:5px 8px;
+      border-radius:999px;
+      font-size:11px;
+      font-weight:700;
+      white-space:nowrap;
+    }
+    .pill.high{background:#fff1f1;color:var(--high)}
+    .pill.medium{background:#fff8ea;color:var(--medium)}
+    .pill.low{background:#f1fbf5;color:var(--low)}
+    .meta{
+      color:var(--muted);
+      font-size:13px;
+      display:grid;
+      gap:4px;
+    }
+    .popup-grid{
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:6px 12px;
+      margin-top:10px;
+      font-size:13px;
+    }
+    .popup-grid div span{display:block;color:#607086;font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+    .note{
+      margin-top:10px;
+      background:#f6f9fc;
+      border-radius:10px;
+      padding:9px 10px;
+      font-size:13px;
+    }
+    .map-badge{
+      position:absolute;
+      top:16px;
+      right:16px;
+      z-index:500;
+      background:rgba(255,255,255,.95);
+      border:1px solid var(--line);
+      border-radius:14px;
+      padding:10px 12px;
+      font-size:13px;
+      box-shadow:0 6px 20px rgba(21,32,51,.08);
+    }
+    @media (max-width: 960px){
+      .app{grid-template-columns:1fr}
+      .sidebar{order:2;border-right:none;border-top:1px solid var(--line)}
+      #map{height:62vh}
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <h1>Bonapartedok cleanup map</h1>
+      <div class="sub">Interactive overview of surveyed submerged objects with filterable cleanup information.</div>
+
+      <div class="stats">
+        <div class="stat"><div class="label">Total points</div><div class="value" id="stat-count">0</div></div>
+        <div class="stat"><div class="label">Visible points</div><div class="value" id="stat-visible">0</div></div>
+      </div>
+
+      <div class="filters">
+        <input id="searchInput" type="text" placeholder="Search by name, location, type, note..." />
+        <select id="priorityFilter">
+          <option value="">All priorities</option>
+          <option value="high">High priority</option>
+          <option value="medium">Medium priority</option>
+          <option value="low">Low priority</option>
+        </select>
+        <select id="typeFilter">
+          <option value="">All types</option>
+        </select>
+        <select id="depthFilter">
+          <option value="">All depth classes</option>
+          <option value="ondiep">Ondiep</option>
+          <option value="diep">Diep</option>
+          <option value="onbekend">Onbekend</option>
+        </select>
+        <button id="resetBtn" type="button">Reset filters</button>
+      </div>
+
+      <div class="legend">
+        <div class="tag high">High: urgent / shallow</div>
+        <div class="tag medium">Medium: review</div>
+        <div class="tag low">Low: deeper</div>
+      </div>
+
+      <div class="results-head">
+        <div>Objects</div>
+        <div id="resultText">0 shown</div>
+      </div>
+      <div class="list" id="cards"></div>
+    </aside>
+
+    <main class="map-wrap">
+      <div class="map-badge">Hosted-ready for GitHub Pages</div>
+      <div id="map"></div>
+    </main>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script>
+    const map = L.map('map', { zoomControl: true });
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 22,
+      attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+
+    const priorityColors = { high:'#c94141', medium:'#d58a12', low:'#2d7a55' };
+    const cardsEl = document.getElementById('cards');
+    const statCountEl = document.getElementById('stat-count');
+    const statVisibleEl = document.getElementById('stat-visible');
+    const resultTextEl = document.getElementById('resultText');
+    const searchInput = document.getElementById('searchInput');
+    const priorityFilter = document.getElementById('priorityFilter');
+    const typeFilter = document.getElementById('typeFilter');
+    const depthFilter = document.getElementById('depthFilter');
+    const resetBtn = document.getElementById('resetBtn');
+
+    let allFeatures = [];
+    let markers = [];
+    let activeId = null;
+
+    function fmt(value, suffix='') {
+      if (value === null || value === undefined || value === '') return '—';
+      return `${value}${suffix}`;
+    }
+
+    function markerIcon(priority) {
+      const color = priorityColors[priority] || '#1f5ea8';
+      return L.divIcon({
+        className: '',
+        html: `<div style="width:16px;height:16px;border-radius:50%;background:${color};border:3px solid rgba(255,255,255,.95);box-shadow:0 0 0 1px rgba(0,0,0,.15),0 2px 8px rgba(0,0,0,.18)"></div>`,
+        iconSize: [16,16],
+        iconAnchor: [8,8]
+      });
+    }
+
+    function popupHtml(props) {
+      return `
+        <div style="min-width:260px">
+          <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start">
+            <div>
+              <div style="font-size:16px;font-weight:700">${props.name}</div>
+              <div style="font-size:13px;color:#5c6b80">${props.location || 'No location label'}</div>
+            </div>
+            <div class="pill ${props.priority}">${props.priority.toUpperCase()}</div>
+          </div>
+          <div class="popup-grid">
+            <div><span>Type</span>${fmt(props.type)}</div>
+            <div><span>Survey</span>${fmt(props.survey_no)}</div>
+            <div><span>Depth</span>${fmt(props.depth_m, ' m')}</div>
+            <div><span>Shallowest</span>${fmt(props.shallowest_point_m, ' m')}</div>
+            <div><span>Length</span>${fmt(props.length_m, ' m')}</div>
+            <div><span>Width</span>${fmt(props.width_m, ' m')}</div>
+            <div><span>Height</span>${fmt(props.height_m, ' m')}</div>
+            <div><span>Date</span>${fmt(props.date)}</div>
+            <div><span>Todo</span>${fmt(props.todo)}</div>
+            <div><span>Lambert 72</span>${props.x_belgian_lambert_72.toFixed(2)}, ${props.y_belgian_lambert_72.toFixed(2)}</div>
+          </div>
+          ${props.remark ? `<div class="note"><strong>Remark:</strong> ${props.remark}</div>` : ''}
+        </div>
+      `;
+    }
+
+    function fillTypeFilter(features) {
+      const types = Array.from(new Set(features.map(f => f.properties.type).filter(Boolean))).sort();
+      for (const type of types) {
+        const option = document.createElement('option');
+        option.value = type;
+        option.textContent = type;
+        typeFilter.appendChild(option);
+      }
+    }
+
+    function matches(feature) {
+      const p = feature.properties;
+      const q = searchInput.value.trim().toLowerCase();
+      const hay = [p.name,p.location,p.type,p.todo,p.remark,p.survey_no].join(' ').toLowerCase();
+      return (!q || hay.includes(q)) &&
+        (!priorityFilter.value || p.priority === priorityFilter.value) &&
+        (!typeFilter.value || p.type === typeFilter.value) &&
+        (!depthFilter.value || p.depth_class === depthFilter.value);
+    }
+
+    function setActive(id) {
+      activeId = id;
+      document.querySelectorAll('.card').forEach(card => {
+        card.classList.toggle('active', card.dataset.id === id);
+      });
+    }
+
+    function render(features) {
+      markers.forEach(m => map.removeLayer(m));
+      markers = [];
+      cardsEl.innerHTML = '';
+
+      const visible = features.filter(matches);
+      statCountEl.textContent = features.length;
+      statVisibleEl.textContent = visible.length;
+      resultTextEl.textContent = `${visible.length} shown`;
+
+      const bounds = [];
+      visible.forEach(feature => {
+        const p = feature.properties;
+        const [lon, lat] = feature.geometry.coordinates;
+        const marker = L.marker([lat, lon], { icon: markerIcon(p.priority) }).addTo(map);
+        marker.bindPopup(popupHtml(p));
+        marker.on('click', () => setActive(p.name));
+        markers.push(marker);
+        bounds.push([lat, lon]);
+
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.dataset.id = p.name;
+        card.innerHTML = `
+          <div class="topline">
+            <div class="name">${p.name}</div>
+            <div class="pill ${p.priority}">${p.priority}</div>
+          </div>
+          <div class="meta">
+            <div><strong>Location:</strong> ${fmt(p.location)}</div>
+            <div><strong>Type:</strong> ${fmt(p.type)}</div>
+            <div><strong>Todo:</strong> ${fmt(p.todo)}</div>
+            <div><strong>Depth / shallowest:</strong> ${fmt(p.depth_m,' m')} / ${fmt(p.shallowest_point_m,' m')}</div>
+            <div><strong>Size:</strong> ${fmt(p.length_m,' m')} × ${fmt(p.width_m,' m')} × ${fmt(p.height_m,' m')}</div>
+            ${p.remark ? `<div><strong>Remark:</strong> ${p.remark}</div>` : ''}
+          </div>
+        `;
+        card.addEventListener('click', () => {
+          setActive(p.name);
+          map.setView([lat, lon], Math.max(map.getZoom(), 19), { animate: true });
+          marker.openPopup();
+        });
+        cardsEl.appendChild(card);
+      });
+
+      if (bounds.length) {
+        map.fitBounds(bounds, { padding: [40, 40] });
+      }
+    }
+
+    async function boot() {
+      const response = await fetch('./points.geojson');
+      const geojson = await response.json();
+      allFeatures = geojson.features;
+      fillTypeFilter(allFeatures);
+      render(allFeatures);
+    }
+
+    [searchInput, priorityFilter, typeFilter, depthFilter].forEach(el => {
+      el.addEventListener('input', () => render(allFeatures));
+      el.addEventListener('change', () => render(allFeatures));
+    });
+
+    resetBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      priorityFilter.value = '';
+      typeFilter.value = '';
+      depthFilter.value = '';
+      render(allFeatures);
+    });
+
+    boot();
+  </script>
+</body>
+</html>

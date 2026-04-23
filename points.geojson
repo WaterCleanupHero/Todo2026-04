@@ -1,0 +1,805 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.402154972555481,
+          51.228943686060944
+        ]
+      },
+      "properties": {
+        "name": "DOBOD_127",
+        "location": "K1 MP01",
+        "depth_m": -0.21,
+        "shallowest_point_m": 0.1,
+        "distance_m": 1.0,
+        "date": "2026-03-24",
+        "survey_no": "2026-02918",
+        "type": "Balk/Buis",
+        "length_m": 1.5,
+        "width_m": 0.1,
+        "height_m": 0.35,
+        "remark": "",
+        "x_belgian_lambert_72": 152332.89,
+        "y_belgian_lambert_72": 213223.751,
+        "todo": "klein , diep",
+        "longitude": 4.402154972555481,
+        "latitude": 51.228943686060944,
+        "size_class": "klein",
+        "depth_class": "diep",
+        "priority": "low"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.402162726144252,
+          51.228779547401544
+        ]
+      },
+      "properties": {
+        "name": "DOBOD_128",
+        "location": "K12",
+        "depth_m": 0.21,
+        "shallowest_point_m": 1.17,
+        "distance_m": 0.0,
+        "date": "2026-03-24",
+        "survey_no": "2026-02918",
+        "type": "Balk/Buis",
+        "length_m": 3.6,
+        "width_m": 1.15,
+        "height_m": 1.0,
+        "remark": "",
+        "x_belgian_lambert_72": 152333.44,
+        "y_belgian_lambert_72": 213205.49,
+        "todo": "Groot object, ondiep",
+        "longitude": 4.402162726144252,
+        "latitude": 51.228779547401544,
+        "size_class": "groot",
+        "depth_class": "ondiep",
+        "priority": "high"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.402179561638111,
+          51.22850602675733
+        ]
+      },
+      "properties": {
+        "name": "DOBOD_129",
+        "location": "K12",
+        "depth_m": 0.37,
+        "shallowest_point_m": 2.61,
+        "distance_m": 0.0,
+        "date": "2026-03-24",
+        "survey_no": "2026-02918",
+        "type": "Frame",
+        "length_m": 2.4,
+        "width_m": 1.2,
+        "height_m": 2.4,
+        "remark": "We hebben niet alles in hoogte kunnen peilen",
+        "x_belgian_lambert_72": 152334.63,
+        "y_belgian_lambert_72": 213175.06,
+        "todo": "herrashek?",
+        "longitude": 4.402179561638111,
+        "latitude": 51.22850602675733,
+        "size_class": "onbekend",
+        "depth_class": "onbekend",
+        "priority": "medium"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.402224315246834,
+          51.22823663266483
+        ]
+      },
+      "properties": {
+        "name": "DOBOD_130",
+        "location": "K12 MP35-36",
+        "depth_m": -0.73,
+        "shallowest_point_m": -0.3,
+        "distance_m": 3.3,
+        "date": "2026-03-24",
+        "survey_no": "2026-02918",
+        "type": "GZO",
+        "length_m": 1.2,
+        "width_m": 0.9,
+        "height_m": 0.2,
+        "remark": "",
+        "x_belgian_lambert_72": 152337.77,
+        "y_belgian_lambert_72": 213145.09,
+        "todo": "klein , diep",
+        "longitude": 4.402224315246834,
+        "latitude": 51.22823663266483,
+        "size_class": "klein",
+        "depth_class": "diep",
+        "priority": "low"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.402245824003336,
+          51.22808976561064
+        ]
+      },
+      "properties": {
+        "name": "DOBOD_131",
+        "location": "K11D MP34",
+        "depth_m": 0.02,
+        "shallowest_point_m": 1.19,
+        "distance_m": 2.6,
+        "date": "2026-03-24",
+        "survey_no": "2026-02918",
+        "type": "GZO",
+        "length_m": 2.6,
+        "width_m": 2.9,
+        "height_m": 1.6,
+        "remark": "",
+        "x_belgian_lambert_72": 152339.28,
+        "y_belgian_lambert_72": 213128.751,
+        "todo": "uit elkaar?",
+        "longitude": 4.402245824003336,
+        "latitude": 51.22808976561064,
+        "size_class": "onbekend",
+        "depth_class": "onbekend",
+        "priority": "medium"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.402975165332965,
+          51.2280459499715
+        ]
+      },
+      "properties": {
+        "name": "DOBOD_132",
+        "location": "K11C MP30-31",
+        "depth_m": -0.5,
+        "shallowest_point_m": 0.49,
+        "distance_m": 0.55,
+        "date": "2026-03-24",
+        "survey_no": "2026-02918",
+        "type": "GZO",
+        "length_m": 1.3,
+        "width_m": 0.7,
+        "height_m": 0.45,
+        "remark": "",
+        "x_belgian_lambert_72": 152390.23,
+        "y_belgian_lambert_72": 213123.9,
+        "todo": "klein , diep",
+        "longitude": 4.402975165332965,
+        "latitude": 51.2280459499715,
+        "size_class": "klein",
+        "depth_class": "diep",
+        "priority": "low"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.403245453452217,
+          51.22806177925804
+        ]
+      },
+      "properties": {
+        "name": "DOBOD_133",
+        "location": "K11C MP29-30",
+        "depth_m": -0.77,
+        "shallowest_point_m": -0.06,
+        "distance_m": 2.2,
+        "date": "2026-03-24",
+        "survey_no": "2026-02918",
+        "type": "Balk/Buis",
+        "length_m": 4.4,
+        "width_m": 0.25,
+        "height_m": 0.25,
+        "remark": "",
+        "x_belgian_lambert_72": 152409.11,
+        "y_belgian_lambert_72": 213125.67,
+        "todo": "Groot object, diep",
+        "longitude": 4.403245453452217,
+        "latitude": 51.22806177925804,
+        "size_class": "groot",
+        "depth_class": "diep",
+        "priority": "medium"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.4038258337760166,
+          51.22810187300568
+        ]
+      },
+      "properties": {
+        "name": "DOBOD_134",
+        "location": "K11B MP27",
+        "depth_m": -0.75,
+        "shallowest_point_m": -0.15,
+        "distance_m": 4.33,
+        "date": "2026-03-24",
+        "survey_no": "2026-02918",
+        "type": "Balk/Buis",
+        "length_m": 3.4,
+        "width_m": 0.4,
+        "height_m": 0.4,
+        "remark": "",
+        "x_belgian_lambert_72": 152449.65,
+        "y_belgian_lambert_72": 213130.15,
+        "todo": "Groot object, diep",
+        "longitude": 4.4038258337760166,
+        "latitude": 51.22810187300568,
+        "size_class": "groot",
+        "depth_class": "diep",
+        "priority": "medium"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.404128592253426,
+          51.22808353467351
+        ]
+      },
+      "properties": {
+        "name": "DOBOD_135",
+        "location": "K11A MP26",
+        "depth_m": 0.13,
+        "shallowest_point_m": 1.19,
+        "distance_m": 2.75,
+        "date": "2026-03-24",
+        "survey_no": "2026-02913",
+        "type": "Balk/Buis",
+        "length_m": 1.8,
+        "width_m": 0.65,
+        "height_m": 0.65,
+        "remark": "",
+        "x_belgian_lambert_72": 152470.8,
+        "y_belgian_lambert_72": 213128.12,
+        "todo": "steiger?",
+        "longitude": 4.404128592253426,
+        "latitude": 51.22808353467351,
+        "size_class": "onbekend",
+        "depth_class": "onbekend",
+        "priority": "medium"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.404277811411981,
+          51.22815019169823
+        ]
+      },
+      "properties": {
+        "name": "DOBOD_136",
+        "location": "K11A MP25 HOEK",
+        "depth_m": 1.04,
+        "shallowest_point_m": 1.62,
+        "distance_m": 0.0,
+        "date": "2026-03-24",
+        "survey_no": "2026-02918",
+        "type": "Frame",
+        "length_m": 1.8,
+        "width_m": 0.65,
+        "height_m": 0.65,
+        "remark": "",
+        "x_belgian_lambert_72": 152481.22,
+        "y_belgian_lambert_72": 213135.541,
+        "todo": "iets dat tegen de kettingen ligt van steiger?",
+        "longitude": 4.404277811411981,
+        "latitude": 51.22815019169823,
+        "size_class": "onbekend",
+        "depth_class": "onbekend",
+        "priority": "medium"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.4042406939157415,
+          51.22846713267199
+        ]
+      },
+      "properties": {
+        "name": "DOBOD_137",
+        "location": "K10 MP23",
+        "depth_m": 0.82,
+        "shallowest_point_m": 1.28,
+        "distance_m": 2.25,
+        "date": "2026-03-24",
+        "survey_no": "2026-02918",
+        "type": "Balk/Buis",
+        "length_m": 1.6,
+        "width_m": 0.1,
+        "height_m": 0.4,
+        "remark": "",
+        "x_belgian_lambert_72": 152478.61,
+        "y_belgian_lambert_72": 213170.801,
+        "todo": "overblijfsel zwemzone?",
+        "longitude": 4.4042406939157415,
+        "latitude": 51.22846713267199,
+        "size_class": "onbekend",
+        "depth_class": "onbekend",
+        "priority": "medium"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.404212688724452,
+          51.2285359830893
+        ]
+      },
+      "properties": {
+        "name": "DOBOD_138",
+        "location": "K10 MP23",
+        "depth_m": -0.25,
+        "shallowest_point_m": 0.94,
+        "distance_m": 3.82,
+        "date": "2026-03-24",
+        "survey_no": "2026-02918",
+        "type": "Frame",
+        "length_m": 5.0,
+        "width_m": 0.6,
+        "height_m": 0.2,
+        "remark": "mogelijks gangway",
+        "x_belgian_lambert_72": 152476.65,
+        "y_belgian_lambert_72": 213178.46,
+        "todo": "iets dat tegen de kettingen ligt van steiger?",
+        "longitude": 4.404212688724452,
+        "latitude": 51.2285359830893,
+        "size_class": "onbekend",
+        "depth_class": "onbekend",
+        "priority": "medium"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.403394348588755,
+          51.22808043964236
+        ]
+      },
+      "properties": {
+        "name": "DOBOD_139",
+        "location": "K11B MP29",
+        "depth_m": -1.2,
+        "shallowest_point_m": 0.14,
+        "distance_m": 2.5,
+        "date": "2026-03-24",
+        "survey_no": "2026-02918",
+        "type": "GZO",
+        "length_m": 4.1,
+        "width_m": 1.3,
+        "height_m": 0.9,
+        "remark": "",
+        "x_belgian_lambert_72": 152419.51,
+        "y_belgian_lambert_72": 213127.751,
+        "todo": "Groot object, diep",
+        "longitude": 4.403394348588755,
+        "latitude": 51.22808043964236,
+        "size_class": "groot",
+        "depth_class": "diep",
+        "priority": "medium"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.402178924966188,
+          51.22920091697736
+        ]
+      },
+      "properties": {
+        "name": "DOBOD_140",
+        "location": "K1 MP02",
+        "depth_m": -1.34,
+        "shallowest_point_m": -0.77,
+        "distance_m": 3.8,
+        "date": "2026-03-24",
+        "survey_no": "2026-02918",
+        "type": "GZO",
+        "length_m": 1.3,
+        "width_m": 0.85,
+        "height_m": 0.4,
+        "remark": "",
+        "x_belgian_lambert_72": 152334.55,
+        "y_belgian_lambert_72": 213252.37,
+        "todo": "klein , diep",
+        "longitude": 4.402178924966188,
+        "latitude": 51.22920091697736,
+        "size_class": "klein",
+        "depth_class": "diep",
+        "priority": "low"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.402139057297943,
+          51.229497283600665
+        ]
+      },
+      "properties": {
+        "name": "DOBOD_141",
+        "location": "K1 MP02 HOEK",
+        "depth_m": 0.53,
+        "shallowest_point_m": 1.11,
+        "distance_m": 0.0,
+        "date": "2026-03-24",
+        "survey_no": "2026-02918",
+        "type": "Frame",
+        "length_m": 1.85,
+        "width_m": 1.5,
+        "height_m": 0.2,
+        "remark": "",
+        "x_belgian_lambert_72": 152331.75,
+        "y_belgian_lambert_72": 213285.341,
+        "todo": "duidelijk zichtbaar boven TAW",
+        "longitude": 4.402139057297943,
+        "latitude": 51.229497283600665,
+        "size_class": "onbekend",
+        "depth_class": "onbekend",
+        "priority": "medium"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.402224406187782,
+          51.22953276298289
+        ]
+      },
+      "properties": {
+        "name": "DOBOD_142",
+        "location": "K2A MP04 HOEK",
+        "depth_m": 0.23,
+        "shallowest_point_m": 1.27,
+        "distance_m": 2.8,
+        "date": "2026-03-24",
+        "survey_no": "2026-02918",
+        "type": "Frame",
+        "length_m": 2.1,
+        "width_m": 1.4,
+        "height_m": 0.85,
+        "remark": "",
+        "x_belgian_lambert_72": 152337.71,
+        "y_belgian_lambert_72": 213289.291,
+        "todo": "duidelijk zichtbaar boven TAW",
+        "longitude": 4.402224406187782,
+        "latitude": 51.22953276298289,
+        "size_class": "onbekend",
+        "depth_class": "onbekend",
+        "priority": "medium"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.402856920680533,
+          51.22958183475076
+        ]
+      },
+      "properties": {
+        "name": "DOBOD_143",
+        "location": "K2A MP05",
+        "depth_m": 0.1,
+        "shallowest_point_m": 1.24,
+        "distance_m": 0.0,
+        "date": "2026-03-24",
+        "survey_no": "2026-02918",
+        "type": "GZO",
+        "length_m": 1.7,
+        "width_m": 1.4,
+        "height_m": 0.85,
+        "remark": "",
+        "x_belgian_lambert_72": 152381.89,
+        "y_belgian_lambert_72": 213294.771,
+        "todo": "Positeve TAW",
+        "longitude": 4.402856920680533,
+        "latitude": 51.22958183475076,
+        "size_class": "onbekend",
+        "depth_class": "onbekend",
+        "priority": "medium"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.403037594222247,
+          51.22959022151629
+        ]
+      },
+      "properties": {
+        "name": "DOBOD_144",
+        "location": "K2A MP07",
+        "depth_m": 0.47,
+        "shallowest_point_m": 1.01,
+        "distance_m": 0.0,
+        "date": "2026-03-24",
+        "survey_no": "2026-02918",
+        "type": "Balk/Buis",
+        "length_m": 4.8,
+        "width_m": 0.2,
+        "height_m": 0.15,
+        "remark": "Meerdere objecten",
+        "x_belgian_lambert_72": 152394.51,
+        "y_belgian_lambert_72": 213295.71,
+        "todo": "duidelijk zichtbaar boven TAW",
+        "longitude": 4.403037594222247,
+        "latitude": 51.22959022151629,
+        "size_class": "onbekend",
+        "depth_class": "onbekend",
+        "priority": "medium"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.4032901260937285,
+          51.22958826798688
+        ]
+      },
+      "properties": {
+        "name": "DOBOD_145",
+        "location": "K2B MP07-08",
+        "depth_m": 0.33,
+        "shallowest_point_m": 0.25,
+        "distance_m": 1.0,
+        "date": "2026-03-24",
+        "survey_no": "2026-02918",
+        "type": "Frame",
+        "length_m": 2.8,
+        "width_m": 1.0,
+        "height_m": 0.15,
+        "remark": "Meerdere objecten",
+        "x_belgian_lambert_72": 152412.15,
+        "y_belgian_lambert_72": 213295.501,
+        "todo": "duidelijk zichtbaar boven TAW",
+        "longitude": 4.4032901260937285,
+        "latitude": 51.22958826798688,
+        "size_class": "onbekend",
+        "depth_class": "onbekend",
+        "priority": "medium"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.403397607434808,
+          51.22954679959419
+        ]
+      },
+      "properties": {
+        "name": "DOBOD_146",
+        "location": "K2B MP07-08",
+        "depth_m": -1.48,
+        "shallowest_point_m": -1.23,
+        "distance_m": 5.8,
+        "date": "2026-03-24",
+        "survey_no": "2026-02918",
+        "type": "Frame",
+        "length_m": 2.5,
+        "width_m": 2.3,
+        "height_m": 0.15,
+        "remark": "vermoedelijk onder het zand",
+        "x_belgian_lambert_72": 152419.66,
+        "y_belgian_lambert_72": 213290.891,
+        "todo": "niet op te halen",
+        "longitude": 4.403397607434808,
+        "latitude": 51.22954679959419,
+        "size_class": "onbekend",
+        "depth_class": "onbekend",
+        "priority": "medium"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.403617497489533,
+          51.22954322822265
+        ]
+      },
+      "properties": {
+        "name": "DOBOD_147",
+        "location": "K2B MP08",
+        "depth_m": -1.56,
+        "shallowest_point_m": -0.85,
+        "distance_m": 6.88,
+        "date": "2026-03-24",
+        "survey_no": "2026-02918",
+        "type": "GZO",
+        "length_m": 3.4,
+        "width_m": 2.0,
+        "height_m": 0.45,
+        "remark": "",
+        "x_belgian_lambert_72": 152435.02,
+        "y_belgian_lambert_72": 213290.501,
+        "todo": "Diep uit elkaar",
+        "longitude": 4.403617497489533,
+        "latitude": 51.22954322822265,
+        "size_class": "onbekend",
+        "depth_class": "diep",
+        "priority": "low"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.403896420131415,
+          51.229605963650876
+        ]
+      },
+      "properties": {
+        "name": "DOBOD_148",
+        "location": "K2C MP09",
+        "depth_m": -0.53,
+        "shallowest_point_m": 0.27,
+        "distance_m": 0.4,
+        "date": "2026-03-24",
+        "survey_no": "2026-02918",
+        "type": "Frame",
+        "length_m": 2.6,
+        "width_m": 0.65,
+        "height_m": 0.2,
+        "remark": "",
+        "x_belgian_lambert_72": 152454.5,
+        "y_belgian_lambert_72": 213297.49,
+        "todo": "Positeve TAW",
+        "longitude": 4.403896420131415,
+        "latitude": 51.229605963650876,
+        "size_class": "onbekend",
+        "depth_class": "onbekend",
+        "priority": "medium"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.404052724714963,
+          51.22957275813388
+        ]
+      },
+      "properties": {
+        "name": "DOBOD_149",
+        "location": "K2C MP09-10",
+        "depth_m": -2.14,
+        "shallowest_point_m": -1.18,
+        "distance_m": 4.5,
+        "date": "2026-03-24",
+        "survey_no": "2026-02918",
+        "type": "GZO",
+        "length_m": 5.0,
+        "width_m": 2.35,
+        "height_m": 0.4,
+        "remark": "",
+        "x_belgian_lambert_72": 152465.42,
+        "y_belgian_lambert_72": 213293.801,
+        "todo": "Groot object, diep",
+        "longitude": 4.404052724714963,
+        "latitude": 51.22957275813388,
+        "size_class": "groot",
+        "depth_class": "diep",
+        "priority": "medium"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.405090102329205,
+          51.229628525190996
+        ]
+      },
+      "properties": {
+        "name": "DOBOD_150",
+        "location": "K2D MP12-13",
+        "depth_m": -0.32,
+        "shallowest_point_m": 0.91,
+        "distance_m": 1.7,
+        "date": "2026-03-24",
+        "survey_no": "2026-02918",
+        "type": "GZO",
+        "length_m": 2.7,
+        "width_m": 1.7,
+        "height_m": 0.65,
+        "remark": "meerdere objecten",
+        "x_belgian_lambert_72": 152537.88,
+        "y_belgian_lambert_72": 213300.041,
+        "todo": "onder noodtrap",
+        "longitude": 4.405090102329205,
+        "latitude": 51.229628525190996,
+        "size_class": "onbekend",
+        "depth_class": "onbekend",
+        "priority": "medium"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.404191654925863,
+          51.22836440171462
+        ]
+      },
+      "properties": {
+        "name": "DOBOD_151",
+        "location": "K10 MP24",
+        "depth_m": -0.03,
+        "shallowest_point_m": 1.54,
+        "distance_m": 6.0,
+        "date": "2026-03-24",
+        "survey_no": "2026-02918",
+        "type": "GZO",
+        "length_m": 2.3,
+        "width_m": 0.9,
+        "height_m": 1.65,
+        "remark": "",
+        "x_belgian_lambert_72": 152475.19,
+        "y_belgian_lambert_72": 213159.37,
+        "todo": "Ketting aanlegsteiger?",
+        "longitude": 4.404191654925863,
+        "latitude": 51.22836440171462,
+        "size_class": "onbekend",
+        "depth_class": "onbekend",
+        "priority": "medium"
+      }
+    }
+  ]
+}
