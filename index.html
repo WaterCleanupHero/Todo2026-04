@@ -7,175 +7,61 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
   <style>
     :root{
-      --bg:#0b1220;
+      --bg:#e8eef4;
       --panel:#ffffff;
-      --soft:#eef3f8;
-      --line:#d8e0ea;
-      --text:#142033;
-      --muted:#5c6b80;
-      --high:#c94141;
-      --medium:#d58a12;
-      --low:#2d7a55;
-      --accent:#1f5ea8;
+      --soft:#f4f7fa;
+      --line:#d7e0ea;
+      --text:#172335;
+      --muted:#64748b;
+      --red:#c94141;
+      --orange:#d58a12;
+      --blue:#2288b8;
+      --accent:#184e8a;
     }
     *{box-sizing:border-box}
-    body{
-      margin:0;
-      font-family:Inter,Segoe UI,Arial,sans-serif;
-      color:var(--text);
-      background:#e9eff5;
-    }
-    .app{
-      display:grid;
-      grid-template-columns:390px 1fr;
-      min-height:100vh;
-    }
-    .sidebar{
-      background:var(--panel);
-      border-right:1px solid var(--line);
-      overflow:auto;
-      padding:18px 16px 20px;
-    }
-    .map-wrap{position:relative}
+    body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--text)}
+    .app{display:grid;grid-template-columns:400px 1fr;min-height:100vh}
+    .sidebar{background:var(--panel);border-right:1px solid var(--line);padding:18px 16px;overflow:auto}
     #map{height:100vh;width:100%}
-    h1{
-      font-size:24px;
-      line-height:1.2;
-      margin:0 0 6px;
-    }
-    .sub{
-      color:var(--muted);
-      font-size:14px;
-      margin-bottom:16px;
-    }
-    .stats{
-      display:grid;
-      grid-template-columns:repeat(2,1fr);
-      gap:10px;
-      margin-bottom:14px;
-    }
-    .stat{
-      background:var(--soft);
-      border:1px solid var(--line);
-      border-radius:14px;
-      padding:12px;
-    }
-    .stat .label{font-size:12px;color:var(--muted);margin-bottom:4px}
-    .stat .value{font-size:24px;font-weight:700}
-    .filters{
-      display:grid;
-      gap:10px;
-      margin-bottom:14px;
-    }
+    h1{margin:0 0 6px;font-size:25px;line-height:1.15}
+    .sub{font-size:14px;color:var(--muted);margin-bottom:14px}
+    .notice{background:#f8fafc;border:1px solid var(--line);border-radius:14px;padding:12px 13px;font-size:13px;line-height:1.45;margin-bottom:14px}
+    .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
+    .stat{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:12px}
+    .label{font-size:12px;color:var(--muted);margin-bottom:4px}
+    .value{font-size:24px;font-weight:700}
+    .filters{display:grid;gap:10px;margin-bottom:14px}
     .filters input,.filters select,.filters button{
-      width:100%;
-      border:1px solid var(--line);
-      border-radius:12px;
-      padding:11px 12px;
-      font-size:14px;
-      background:#fff;
+      width:100%;border:1px solid var(--line);border-radius:12px;padding:11px 12px;font-size:14px;background:#fff
     }
-    .filters button{
-      background:var(--accent);
-      color:#fff;
-      border:none;
-      font-weight:600;
-      cursor:pointer;
-    }
-    .legend{
-      display:flex;
-      gap:8px;
-      flex-wrap:wrap;
-      margin:10px 0 14px;
-    }
-    .tag{
-      padding:6px 10px;
-      border-radius:999px;
-      font-size:12px;
-      font-weight:600;
-      border:1px solid var(--line);
-      background:#fff;
-    }
-    .tag.high{color:var(--high); border-color:#efc1c1; background:#fff6f6}
-    .tag.medium{color:var(--medium); border-color:#f1ddaf; background:#fff9ee}
-    .tag.low{color:var(--low); border-color:#cce6d8; background:#f4fbf7}
-    .results-head{
-      display:flex;
-      justify-content:space-between;
-      align-items:center;
-      margin:8px 0 10px;
-      color:var(--muted);
-      font-size:13px;
-    }
-    .list{
-      display:grid;
-      gap:10px;
-    }
-    .card{
-      border:1px solid var(--line);
-      border-radius:16px;
-      padding:14px;
-      background:#fff;
-      cursor:pointer;
-      transition:.15s ease;
-    }
-    .card:hover{transform:translateY(-1px); box-shadow:0 4px 18px rgba(21,32,51,.08)}
-    .card.active{border-color:var(--accent); box-shadow:0 0 0 3px rgba(31,94,168,.12)}
-    .topline{
-      display:flex;
-      justify-content:space-between;
-      align-items:flex-start;
-      gap:8px;
-      margin-bottom:8px;
-    }
-    .name{font-weight:700}
-    .pill{
-      padding:5px 8px;
-      border-radius:999px;
-      font-size:11px;
-      font-weight:700;
-      white-space:nowrap;
-    }
-    .pill.high{background:#fff1f1;color:var(--high)}
-    .pill.medium{background:#fff8ea;color:var(--medium)}
-    .pill.low{background:#f1fbf5;color:var(--low)}
-    .meta{
-      color:var(--muted);
-      font-size:13px;
-      display:grid;
-      gap:4px;
-    }
-    .popup-grid{
-      display:grid;
-      grid-template-columns:repeat(2,minmax(0,1fr));
-      gap:6px 12px;
-      margin-top:10px;
-      font-size:13px;
-    }
-    .popup-grid div span{display:block;color:#607086;font-size:11px;text-transform:uppercase;letter-spacing:.04em}
-    .note{
-      margin-top:10px;
-      background:#f6f9fc;
-      border-radius:10px;
-      padding:9px 10px;
-      font-size:13px;
-    }
-    .map-badge{
-      position:absolute;
-      top:16px;
-      right:16px;
-      z-index:500;
-      background:rgba(255,255,255,.95);
-      border:1px solid var(--line);
-      border-radius:14px;
-      padding:10px 12px;
-      font-size:13px;
-      box-shadow:0 6px 20px rgba(21,32,51,.08);
-    }
+    .filters button{background:var(--accent);color:#fff;border:none;font-weight:700;cursor:pointer}
+    .legend{display:grid;gap:8px;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:14px}
+    .legend-row{display:flex;align-items:center;gap:10px;font-size:13px}
+    .swatch{width:14px;height:14px;border-radius:50%;display:inline-block;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.14)}
+    .cards{display:grid;gap:10px}
+    .card{border:1px solid var(--line);border-radius:14px;padding:12px;background:#fff;cursor:pointer;transition:.15s ease box-shadow,.15s ease border-color}
+    .card:hover,.card.active{border-color:#8fb0d0;box-shadow:0 8px 24px rgba(15,23,42,.08)}
+    .topline{display:flex;justify-content:space-between;gap:8px;align-items:start;margin-bottom:8px}
+    .name{font-size:15px;font-weight:800}
+    .meta{display:grid;gap:4px;font-size:13px;line-height:1.4}
+    .pill{display:inline-flex;align-items:center;border-radius:999px;padding:5px 9px;font-size:11px;font-weight:800;text-transform:uppercase;color:#fff;white-space:nowrap}
+    .pill.red{background:var(--red)}
+    .pill.orange{background:var(--orange)}
+    .pill.blue{background:var(--blue)}
+    .thumb{margin-top:10px;border-radius:10px;border:1px solid var(--line);overflow:hidden;background:#fff}
+    .thumb img{display:block;width:100%;height:auto}
+    .popup-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;font-size:12px;margin-top:10px}
+    .popup-grid div{background:#f8fafc;border:1px solid #e5edf5;border-radius:10px;padding:8px}
+    .popup-grid span{display:block;color:#64748b;font-size:11px;margin-bottom:2px}
+    .note{margin-top:10px;padding:10px;border-radius:10px;background:#f8fafc;border:1px solid #e5edf5;font-size:12px}
+    .popup-image{margin-top:10px}
+    .popup-image img{display:block;max-width:100%;border-radius:10px;border:1px solid #dbe4ee}
+    .leaflet-popup-content{margin:12px 14px}
+    .result{font-size:13px;color:var(--muted);margin-bottom:10px}
     @media (max-width: 960px){
       .app{grid-template-columns:1fr}
       .sidebar{order:2;border-right:none;border-top:1px solid var(--line)}
-      #map{height:62vh}
+      #map{height:58vh}
     }
   </style>
 </head>
@@ -183,48 +69,44 @@
   <div class="app">
     <aside class="sidebar">
       <h1>Bonapartedok cleanup map</h1>
-      <div class="sub">Interactive overview of surveyed submerged objects with filterable cleanup information.</div>
+      <div class="sub">Interactive overview of surveyed objects with To Do color coding and sonar images.</div>
+
+      <div class="notice">
+        Red markers are objects that need to be recovered. Orange markers are for investigation. Blue markers remain visible as lower priority / later review based on the spreadsheet color coding.
+      </div>
 
       <div class="stats">
-        <div class="stat"><div class="label">Total points</div><div class="value" id="stat-count">0</div></div>
-        <div class="stat"><div class="label">Visible points</div><div class="value" id="stat-visible">0</div></div>
+        <div class="stat"><div class="label">Total objects</div><div class="value" id="stat-total">0</div></div>
+        <div class="stat"><div class="label">Shown</div><div class="value" id="stat-visible">0</div></div>
+        <div class="stat"><div class="label">Must recover</div><div class="value" id="stat-red">0</div></div>
+        <div class="stat"><div class="label">Investigate</div><div class="value" id="stat-orange">0</div></div>
       </div>
 
       <div class="filters">
-        <input id="searchInput" type="text" placeholder="Search by name, location, type, note..." />
-        <select id="priorityFilter">
-          <option value="">All priorities</option>
-          <option value="high">High priority</option>
-          <option value="medium">Medium priority</option>
-          <option value="low">Low priority</option>
+        <input id="searchInput" type="text" placeholder="Search object, location, remark..." />
+        <select id="actionFilter">
+          <option value="">All statuses</option>
+          <option value="red">Must recover</option>
+          <option value="orange">Investigate</option>
+          <option value="blue">Monitor / later</option>
         </select>
         <select id="typeFilter">
           <option value="">All types</option>
-        </select>
-        <select id="depthFilter">
-          <option value="">All depth classes</option>
-          <option value="ondiep">Ondiep</option>
-          <option value="diep">Diep</option>
-          <option value="onbekend">Onbekend</option>
         </select>
         <button id="resetBtn" type="button">Reset filters</button>
       </div>
 
       <div class="legend">
-        <div class="tag high">High: urgent / shallow</div>
-        <div class="tag medium">Medium: review</div>
-        <div class="tag low">Low: deeper</div>
+        <div class="legend-row"><span class="swatch" style="background:#c94141"></span> Red — must recover</div>
+        <div class="legend-row"><span class="swatch" style="background:#d58a12"></span> Orange — investigate</div>
+        <div class="legend-row"><span class="swatch" style="background:#2288b8"></span> Blue — monitor / later</div>
       </div>
 
-      <div class="results-head">
-        <div>Objects</div>
-        <div id="resultText">0 shown</div>
-      </div>
-      <div class="list" id="cards"></div>
+      <div class="result" id="resultText"></div>
+      <div class="cards" id="cards"></div>
     </aside>
 
-    <main class="map-wrap">
-      <div class="map-badge">Hosted-ready for GitHub Pages</div>
+    <main>
       <div id="map"></div>
     </main>
   </div>
@@ -237,15 +119,15 @@
       attribution: '&copy; OpenStreetMap contributors'
     }).addTo(map);
 
-    const priorityColors = { high:'#c94141', medium:'#d58a12', low:'#2d7a55' };
     const cardsEl = document.getElementById('cards');
-    const statCountEl = document.getElementById('stat-count');
-    const statVisibleEl = document.getElementById('stat-visible');
+    const totalEl = document.getElementById('stat-total');
+    const visibleEl = document.getElementById('stat-visible');
+    const redEl = document.getElementById('stat-red');
+    const orangeEl = document.getElementById('stat-orange');
     const resultTextEl = document.getElementById('resultText');
     const searchInput = document.getElementById('searchInput');
-    const priorityFilter = document.getElementById('priorityFilter');
+    const actionFilter = document.getElementById('actionFilter');
     const typeFilter = document.getElementById('typeFilter');
-    const depthFilter = document.getElementById('depthFilter');
     const resetBtn = document.getElementById('resetBtn');
 
     let allFeatures = [];
@@ -257,8 +139,7 @@
       return `${value}${suffix}`;
     }
 
-    function markerIcon(priority) {
-      const color = priorityColors[priority] || '#1f5ea8';
+    function markerIcon(color) {
       return L.divIcon({
         className: '',
         html: `<div style="width:16px;height:16px;border-radius:50%;background:${color};border:3px solid rgba(255,255,255,.95);box-shadow:0 0 0 1px rgba(0,0,0,.15),0 2px 8px rgba(0,0,0,.18)"></div>`,
@@ -267,15 +148,20 @@
       });
     }
 
+    function imageHtml(props, small=false) {
+      if (!props.image) return '';
+      return `<div class="${small ? 'thumb' : 'popup-image'}"><img src="./${props.image}" alt="Sonar image for ${props.name}"></div>`;
+    }
+
     function popupHtml(props) {
       return `
-        <div style="min-width:260px">
+        <div style="min-width:280px;max-width:360px">
           <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start">
             <div>
               <div style="font-size:16px;font-weight:700">${props.name}</div>
-              <div style="font-size:13px;color:#5c6b80">${props.location || 'No location label'}</div>
+              <div style="font-size:13px;color:#64748b">${props.location || 'No location label'}</div>
             </div>
-            <div class="pill ${props.priority}">${props.priority.toUpperCase()}</div>
+            <div class="pill ${props.action_color}">${props.action_label}</div>
           </div>
           <div class="popup-grid">
             <div><span>Type</span>${fmt(props.type)}</div>
@@ -285,11 +171,12 @@
             <div><span>Length</span>${fmt(props.length_m, ' m')}</div>
             <div><span>Width</span>${fmt(props.width_m, ' m')}</div>
             <div><span>Height</span>${fmt(props.height_m, ' m')}</div>
-            <div><span>Date</span>${fmt(props.date)}</div>
-            <div><span>Todo</span>${fmt(props.todo)}</div>
+            <div><span>Distance</span>${fmt(props.distance_m, ' m')}</div>
+            <div><span>To Do</span>${fmt(props.todo)}</div>
             <div><span>Lambert 72</span>${props.x_belgian_lambert_72.toFixed(2)}, ${props.y_belgian_lambert_72.toFixed(2)}</div>
           </div>
           ${props.remark ? `<div class="note"><strong>Remark:</strong> ${props.remark}</div>` : ''}
+          ${imageHtml(props)}
         </div>
       `;
     }
@@ -307,11 +194,10 @@
     function matches(feature) {
       const p = feature.properties;
       const q = searchInput.value.trim().toLowerCase();
-      const hay = [p.name,p.location,p.type,p.todo,p.remark,p.survey_no].join(' ').toLowerCase();
+      const hay = [p.name,p.location,p.type,p.todo,p.remark,p.survey_no,p.action_label].join(' ').toLowerCase();
       return (!q || hay.includes(q)) &&
-        (!priorityFilter.value || p.priority === priorityFilter.value) &&
-        (!typeFilter.value || p.type === typeFilter.value) &&
-        (!depthFilter.value || p.depth_class === depthFilter.value);
+        (!actionFilter.value || p.action_color === actionFilter.value) &&
+        (!typeFilter.value || p.type === typeFilter.value);
     }
 
     function setActive(id) {
@@ -327,15 +213,17 @@
       cardsEl.innerHTML = '';
 
       const visible = features.filter(matches);
-      statCountEl.textContent = features.length;
-      statVisibleEl.textContent = visible.length;
-      resultTextEl.textContent = `${visible.length} shown`;
+      totalEl.textContent = features.length;
+      visibleEl.textContent = visible.length;
+      redEl.textContent = features.filter(f => f.properties.action_color === 'red').length;
+      orangeEl.textContent = features.filter(f => f.properties.action_color === 'orange').length;
+      resultTextEl.textContent = `${visible.length} object${visible.length === 1 ? '' : 's'} shown`;
 
       const bounds = [];
       visible.forEach(feature => {
         const p = feature.properties;
         const [lon, lat] = feature.geometry.coordinates;
-        const marker = L.marker([lat, lon], { icon: markerIcon(p.priority) }).addTo(map);
+        const marker = L.marker([lat, lon], { icon: markerIcon(p.marker_color || '#1f5ea8') }).addTo(map);
         marker.bindPopup(popupHtml(p));
         marker.on('click', () => setActive(p.name));
         markers.push(marker);
@@ -347,16 +235,17 @@
         card.innerHTML = `
           <div class="topline">
             <div class="name">${p.name}</div>
-            <div class="pill ${p.priority}">${p.priority}</div>
+            <div class="pill ${p.action_color}">${p.action_label}</div>
           </div>
           <div class="meta">
             <div><strong>Location:</strong> ${fmt(p.location)}</div>
             <div><strong>Type:</strong> ${fmt(p.type)}</div>
-            <div><strong>Todo:</strong> ${fmt(p.todo)}</div>
+            <div><strong>To Do:</strong> ${fmt(p.todo)}</div>
             <div><strong>Depth / shallowest:</strong> ${fmt(p.depth_m,' m')} / ${fmt(p.shallowest_point_m,' m')}</div>
             <div><strong>Size:</strong> ${fmt(p.length_m,' m')} × ${fmt(p.width_m,' m')} × ${fmt(p.height_m,' m')}</div>
             ${p.remark ? `<div><strong>Remark:</strong> ${p.remark}</div>` : ''}
           </div>
+          ${imageHtml(p, true)}
         `;
         card.addEventListener('click', () => {
           setActive(p.name);
@@ -379,16 +268,15 @@
       render(allFeatures);
     }
 
-    [searchInput, priorityFilter, typeFilter, depthFilter].forEach(el => {
+    [searchInput, actionFilter, typeFilter].forEach(el => {
       el.addEventListener('input', () => render(allFeatures));
       el.addEventListener('change', () => render(allFeatures));
     });
 
     resetBtn.addEventListener('click', () => {
       searchInput.value = '';
-      priorityFilter.value = '';
+      actionFilter.value = '';
       typeFilter.value = '';
-      depthFilter.value = '';
       render(allFeatures);
     });
 
